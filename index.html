@@ -447,6 +447,7 @@ body.ascended .scene{background-image:url("data:image/png;base64,iVBORw0KGgoAAAA
   }
 }
 </style>
+<style>#scene.scene-cultivate{touch-action:none;user-select:none}</style>
 </head>
 <style>
 #incenseProgress i.sealed{border-color:#b8ea9d;background:transparent;box-shadow:0 0 5px #b8ea9d55}
@@ -455,9 +456,10 @@ body.ascended .scene{background-image:url("data:image/png;base64,iVBORw0KGgoAAAA
 <dialog id="releaseNotice" aria-labelledby="releaseHeading">
   <h2 id="releaseHeading">《凡尘问道》更新了</h2>
   <ul>
-    <li><strong>修炼分段</strong> · 13 个境界都划分为前、中、后期，界面显示下一阶段目标。练气达到 1,000 修为可渡劫筑基。</li>
+    <li><strong>修炼分段与筑基</strong> · 13 个境界都有前、中、后期。首次筑基可参加 5 秒引气挑战，成功 10 次奖励 5,000 修为。</li>
     <li><strong>坊市新道具</strong> · 凝神香加快灵气周天，化仙后可蜕变为凝神仙香。地仙升神仙需消耗一格凝神仙香。仙髓每格 800 万修为。</li>
     <li><strong>角色新外观</strong> · 尸解仙至大罗金仙加入各自的角色与四帧待机。大罗金仙采用奶油黄与牙白。</li>
+    <li><strong>多指与功法</strong> · 多根手指可同时点击修炼。吐纳、聚灵阵上限 120 级，周天运转上限 60 级，功法和坊市按境界解锁升级。</li>
     <li><strong>界面整理</strong> · 大修为数字单独对齐，灵气周天保留进度条和整数计数。</li>
   </ul>
   <p>原有境界、修为与道具进度可继续使用。后续突破按新门槛结算。</p>
@@ -495,9 +497,9 @@ body.ascended .scene{background-image:url("data:image/png;base64,iVBORw0KGgoAAAA
   <section class="panel techniques" id="techniques" aria-label="修炼法门">
     <h2>修炼法门</h2>
     <div class="tech-stats"><div><b id="clickRate">1</b><small>修为 / 点击</small></div><div><b id="autoRate">0</b><small>修为 / 秒</small></div></div>
-    <article class="technique" id="tech-breath"><button class="tech-head" type="button" data-tech="breath" aria-expanded="false"><span><b>吐纳功法</b><small id="breathBrief">Lv.0 · 主动修炼</small></span><span class="tech-arrow">⌄</span></button><div class="tech-detail"><div>运转吐纳之术，每级增加 2 点基础点击修为。</div><div id="breathInfo"></div><button class="tech-upgrade" type="button" data-buy-tech="breath">参悟功法</button></div></article>
-    <article class="technique" id="tech-array" hidden><button class="tech-head" type="button" data-tech="array" aria-expanded="false"><span><b>聚灵阵</b><small id="arrayBrief">Lv.0 · 自动修炼</small></span><span class="tech-arrow">⌄</span></button><div class="tech-detail"><div>以阵纹牵引灵气，每级增加 2 点基础修为/秒。</div><div id="arrayInfo"></div><button class="tech-upgrade" type="button" data-buy-tech="array">布设阵法</button></div></article>
-    <article class="technique" id="tech-cycle" hidden><button class="tech-head" type="button" data-tech="cycle" aria-expanded="false"><span><b>周天运转</b><small id="cycleBrief">Lv.0 · 双重倍率</small></span><span class="tech-arrow">⌄</span></button><div class="tech-detail"><div>周天循环，每级令主动和自动修炼总收益 ×1.5。</div><div id="cycleInfo"></div><button class="tech-upgrade" type="button" data-buy-tech="cycle">运转周天</button></div></article>
+    <article class="technique" id="tech-breath"><button class="tech-head" type="button" data-tech="breath" aria-expanded="false"><span><b>吐纳功法</b><small id="breathBrief">Lv.0 · 主动修炼</small></span><span class="tech-arrow">⌄</span></button><div class="tech-detail"><div>吐纳提高基础点击修为，后期每级提升更多。</div><div id="breathInfo"></div><button class="tech-upgrade" type="button" data-buy-tech="breath">参悟功法</button></div></article>
+    <article class="technique" id="tech-array" hidden><button class="tech-head" type="button" data-tech="array" aria-expanded="false"><span><b>聚灵阵</b><small id="arrayBrief">Lv.0 · 自动修炼</small></span><span class="tech-arrow">⌄</span></button><div class="tech-detail"><div>聚灵阵提高自动修炼产出，后期每级提升更多。</div><div id="arrayInfo"></div><button class="tech-upgrade" type="button" data-buy-tech="array">布设阵法</button></div></article>
+    <article class="technique" id="tech-cycle" hidden><button class="tech-head" type="button" data-tech="cycle" aria-expanded="false"><span><b>周天运转</b><small id="cycleBrief">Lv.0 · 双重倍率</small></span><span class="tech-arrow">⌄</span></button><div class="tech-detail"><div>周天提高主动修炼和聚灵阵的收益，前 6 级每级 ×1.5，之后每级 ×1.045。</div><div id="cycleInfo"></div><button class="tech-upgrade" type="button" data-buy-tech="cycle">运转周天</button></div></article>
   </section>
   <section class="stats">
     <div class="stat"><label>累计修为</label><b id="totalPower">0</b></div>
@@ -526,7 +528,7 @@ body.ascended .scene{background-image:url("data:image/png;base64,iVBORw0KGgoAAAA
         <div class="item-top"><div class="item-icon">✦</div><div class="item-progress" id="qiDanProgress" aria-label="聚气丹升级进度，共十二格">
           <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
         </div></div>
-        <div class="item-name" id="qiDanName">聚气丹</div><div class="item-desc" id="qiDanDesc">每格增加 1 点基础点击修为。当前 +0。</div>
+        <div class="item-name" id="qiDanName">聚气丹</div><div class="item-desc" id="qiDanDesc">当前基础点击修为 +0。下一格 +1。</div>
         <div class="item-bottom"><span class="item-buy" id="qiDanAction">购买</span><span class="item-cost" id="qiDanCost">-10 修为</span></div>
       </article>
       <article class="shop-item purchasable" id="incenseCard" role="button" tabindex="0" aria-label="购买凝神香，消耗10修为">
@@ -552,11 +554,9 @@ body.ascended .scene{background-image:url("data:image/png;base64,iVBORw0KGgoAAAA
 <div class="toast" id="toast">境界突破！</div>
 <dialog id="qiTrial" aria-labelledby="qiTrialTitle">
   <h2 id="qiTrialTitle">引气入脉</h2>
-  <p>灵气进入人物身边的光圈时，按「引气」。每道额外获得 5 修为。</p>
-  <div class="qi-field" aria-hidden="true"><div class="qi-ring"></div>
-    <span class="qi-mote"></span><span class="qi-mote"></span><span class="qi-mote"></span><span class="qi-mote"></span>
-  </div>
-  <p id="qiTrialStatus" role="status">已引入 0 / 4 道</p>
+  <p>小球进入光圈时点击场地或按「引气」。5 秒内成功 10 次，立即筑基并额外获得 5,000 修为。</p>
+  <div class="qi-field" id="qiField" aria-hidden="true"><div class="qi-ring"></div></div>
+  <p><span id="qiTrialStatus" role="status">已引入 0 / 10 道</span> · <span id="qiTrialTime">剩余 5 秒</span></p>
   <div class="qi-actions"><button type="button" id="qiGather" autofocus>引气</button><button type="button" id="qiSkip">直接筑基</button></div>
 </dialog>
 <style>
@@ -607,22 +607,28 @@ body.ascended .scene{background-image:url("data:image/png;base64,iVBORw0KGgoAAAA
   const IMMORTAL_INCENSE_COST=8000000;
   const IMMORTAL_INCENSE_MAX=2;
   const IMMORTAL_INCENSE_BONUS=50;
-  const incenseBonus=()=>state.incenseLevel*INCENSE_BONUS+state.immortalIncensePurchased*IMMORTAL_INCENSE_BONUS;
+  const incenseBonus=()=>incenseBonuses[state.incenseLevel]+state.immortalIncensePurchased*IMMORTAL_INCENSE_BONUS;
   function canFlipIncense(){return state.realm>=6&&state.incenseLevel>=INCENSE_MAX&&!state.incenseFlipped;}
   function canFlipQiDan(){return state.realm>=6 && state.qiDanLevel>=10;}
-  function qiCost(){return Math.ceil(10*Math.pow(1.8,state.qiDanLevel));}
+  const marketCosts=[40,120,400,1200,4000,12000,40000,120000,400000,1000000];
+  const marketUnlocks=[1,1,1,2,2,3,3,4,5,6];
+  const danBonuses=[0,1,3,6,10,16,24,36,52,72,100];
+  const incenseBonuses=[0,2,4,6,9,12,16,21,27,33,40];
+  function marketRequirement(level){return marketUnlocks[level] ?? 0;}
+  function qiCost(){return marketCosts[state.qiDanLevel] ?? 0;}
+  function danBonus(){return danBonuses[Math.min(state.qiDanLevel,10)];}
   function save(){ try{localStorage.setItem(SAVE_KEY, JSON.stringify(state));}catch(e){} }
   function load(){
     try{
       const raw=localStorage.getItem(SAVE_KEY) || localStorage.getItem(LEGACY_SAVE_KEY);
-      if(raw){const parsed=JSON.parse(raw); if(parsed && Number.isInteger(parsed.realm) && parsed.realm>=0 && parsed.realm<realms.length) state={...state,...parsed,incenseFlipped:parsed.incenseFlipped===true,immortalIncense:Math.max(0,Math.min(IMMORTAL_INCENSE_MAX,Math.floor(Number(parsed.immortalIncense)||0))),immortalIncensePurchased:Math.max(0,Math.min(IMMORTAL_INCENSE_MAX,Math.floor(Number(parsed.immortalIncensePurchased ?? parsed.immortalIncense)||0))),incenseLevel:Math.max(0,Math.min(INCENSE_MAX,Math.floor(Number(parsed.incenseLevel)||0))),qiDanLevel:Math.max(0,Math.min(12,Number(parsed.qiDanLevel)||0)),immortalEssence:Math.max(0,Math.min(2,Math.floor(Number(parsed.immortalEssence)||0))),immortalEssencePurchased:Math.max(0,Math.floor(Number(parsed.immortalEssencePurchased ?? parsed.immortalEssence)||0)),breathLevel:Math.max(0,Math.min(10,Math.floor(Number(parsed.breathLevel)||0))),arrayLevel:Math.max(0,Math.min(10,Math.floor(Number(parsed.arrayLevel)||0))),cycleLevel:Math.max(0,Math.min(6,Math.floor(Number(parsed.cycleLevel)||0))),cycleQi:Math.max(0,Math.min(19.999,Number(parsed.cycleQi)||0)),autoQiRemainder:Math.max(0,Math.min(4.999,Number(parsed.autoQiRemainder)||0))};}
+      if(raw){const parsed=JSON.parse(raw); if(parsed && Number.isInteger(parsed.realm) && parsed.realm>=0 && parsed.realm<realms.length) state={...state,...parsed,incenseFlipped:parsed.incenseFlipped===true,immortalIncense:Math.max(0,Math.min(IMMORTAL_INCENSE_MAX,Math.floor(Number(parsed.immortalIncense)||0))),immortalIncensePurchased:Math.max(0,Math.min(IMMORTAL_INCENSE_MAX,Math.floor(Number(parsed.immortalIncensePurchased ?? parsed.immortalIncense)||0))),incenseLevel:Math.max(0,Math.min(INCENSE_MAX,Math.floor(Number(parsed.incenseLevel)||0))),qiDanLevel:Math.max(0,Math.min(12,Number(parsed.qiDanLevel)||0)),immortalEssence:Math.max(0,Math.min(2,Math.floor(Number(parsed.immortalEssence)||0))),immortalEssencePurchased:Math.max(0,Math.floor(Number(parsed.immortalEssencePurchased ?? parsed.immortalEssence)||0)),breathLevel:Math.max(0,Math.min(120,Math.floor(Number(parsed.breathLevel)||0))),arrayLevel:Math.max(0,Math.min(120,Math.floor(Number(parsed.arrayLevel)||0))),cycleLevel:Math.max(0,Math.min(60,Math.floor(Number(parsed.cycleLevel)||0))),cycleQi:Math.max(0,Math.min(19.999,Number(parsed.cycleQi)||0)),autoQiRemainder:Math.max(0,Math.min(4.999,Number(parsed.autoQiRemainder)||0))};}
     }catch(e){}
   }
 
   // MVP 2.1：独立灵气周天，不覆盖旧版周天倍率及旧存档字段。
   const QI_CAP=20, QI_REWARD=10;
-  const INCENSE_SLOTS=12, INCENSE_MAX=10, INCENSE_BONUS=2;
-  const incenseCost=()=>Math.ceil(10*Math.pow(1.8,state.incenseLevel));
+  const INCENSE_SLOTS=12, INCENSE_MAX=10;
+  const incenseCost=()=>marketCosts[state.incenseLevel] ?? 0;
   function cycleGain(amount){
     if(!Number.isFinite(amount)||amount<=0)return;
     state.cycleQi=Math.max(0,(Number(state.cycleQi)||0)+amount*(1+incenseBonus()/100));
@@ -640,24 +646,35 @@ body.ascended .scene{background-image:url("data:image/png;base64,iVBORw0KGgoAAAA
     $("qiCycleCount").textContent=Math.floor(v+1e-8)+"/"+QI_CAP;
   }
 
-  const techSpecs={breath:{key:"breathLevel",max:10,unlock:0,base:12,growth:1.9},array:{key:"arrayLevel",max:10,unlock:1,base:80,growth:2.1},cycle:{key:"cycleLevel",max:6,unlock:3,base:600,growth:3}};
-  const multiplier=()=>Math.pow(1.5,state.cycleLevel);
-  const clickGain=()=> (1+state.qiDanLevel+100*state.immortalEssencePurchased+2*state.breathLevel)*multiplier();
-  const autoGain=()=> (state.realm>=1?1:0)+2*state.arrayLevel*multiplier();
-  const techCost=(type)=>{const t=techSpecs[type];return Math.ceil(t.base*Math.pow(t.growth,state[t.key]));};
+  const skillCaps=[8,16,26,36,46,56,65,73,81,88,94,99,120];
+  const cycleCaps=[0,0,0,4,7,10,13,18,23,28,33,39,60];
+  const techSpecs={
+    breath:{key:"breathLevel",max:120,unlock:0,base:12,early:1.9,knee:9,late:1.11,caps:skillCaps},
+    array:{key:"arrayLevel",max:120,unlock:1,base:80,early:2.1,knee:9,late:1.079,caps:skillCaps},
+    cycle:{key:"cycleLevel",max:60,unlock:3,base:600,early:3,knee:5,late:1.185,caps:cycleCaps}
+  };
+  const skillBonus=level=>3*level+.08*Math.pow(Math.max(0,level-10),2);
+  const multiplier=()=>Math.pow(1.5,Math.min(6,state.cycleLevel))*Math.pow(1.045,Math.max(0,state.cycleLevel-6));
+  const clickGain=()=> (1+danBonus()+100*state.immortalEssencePurchased+skillBonus(state.breathLevel))*multiplier();
+  const autoGain=()=> (state.realm>=1?1:0)+skillBonus(state.arrayLevel)*multiplier();
+  const techCost=type=>{
+    const t=techSpecs[type],level=state[t.key];
+    return Math.ceil(t.base*Math.pow(t.early,Math.min(level,t.knee))*Math.pow(t.late,Math.max(0,level-t.knee)));
+  };
+  const nextTechRealm=(spec,level)=>spec.caps.findIndex(cap=>cap>level);
   function renderTech(){
     $("clickRate").textContent=fmt(clickGain());$("autoRate").textContent=fmt(autoGain());
     for(const [type,t] of Object.entries(techSpecs)){
       const el=$("tech-"+type);el.hidden=state.realm<t.unlock;
       if(el.hidden){el.classList.remove("open");continue;}
-      const lv=state[t.key],maxed=lv>=t.max;
-      $(type+"Brief").textContent="Lv."+lv+" / "+t.max+(type==="breath"?" · +"+(2*lv)+" 基础点击":type==="array"?" · +"+(2*lv)+" 基础/秒":" · ×"+multiplier().toFixed(2));
-      $(type+"Info").textContent=maxed?"已修至圆满":"下一等级消耗："+fmt(techCost(type))+" 修为";
-      const button=el.querySelector("[data-buy-tech]");button.disabled=maxed;button.textContent=maxed?"修炼圆满":type==="breath"?"参悟 · "+fmt(techCost(type)):type==="array"?"布阵 · "+fmt(techCost(type)):"运转 · "+fmt(techCost(type));
+      const lv=state[t.key],maxed=lv>=t.max,locked=!maxed&&lv>=t.caps[state.realm];
+      $(type+"Brief").textContent="Lv."+lv+" / "+t.max+(type==="breath"?" · +"+fmt(skillBonus(lv))+" 基础点击":type==="array"?" · +"+fmt(skillBonus(lv))+" 基础/秒":" · ×"+multiplier().toFixed(2));
+      $(type+"Info").textContent=maxed?"已修至圆满":locked?"下一等级需达到"+realms[nextTechRealm(t,lv)]:"下一等级消耗："+fmt(techCost(type))+" 修为";
+      const button=el.querySelector("[data-buy-tech]");button.disabled=maxed||locked;button.textContent=maxed?"修炼圆满":locked?"境界未到":type==="breath"?"参悟 · "+fmt(techCost(type)):type==="array"?"布阵 · "+fmt(techCost(type)):"运转 · "+fmt(techCost(type));
     }
   }
   function buyTechnique(type){
-    const t=techSpecs[type];if(!t||state.realm<t.unlock||state[t.key]>=t.max||orbPhase!=="idle")return;
+    const t=techSpecs[type];if(!t||state.realm<t.unlock||state[t.key]>=t.caps[state.realm]||orbPhase!=="idle")return;
     const cost=techCost(type);if(state.power<cost){toast("修为不足，还差 "+fmt(Math.ceil(cost-state.power))+" 点修为");return;}
     state.power-=cost;state[t.key]++;render();save();toast("修炼法门已精进");spiritUpgrade();
   }
@@ -735,8 +752,9 @@ body.ascended .scene{background-image:url("data:image/png;base64,iVBORw0KGgoAAAA
     const flipped=!!state.immortalFlipped;
     $("qiDanCard").classList.toggle("immortal",flipped);
     $("qiDanName").textContent=flipped?"仙髓":"聚气丹";
-    $("qiDanDesc").textContent=flipped?"凡丹蜕变，凝成仙髓。凝聚仙髓，助你突破地仙之关。":"每格增加 1 点基础点击修为。当前 +"+state.qiDanLevel+"。";
-    $("qiDanAction").textContent=flipped?"凝聚":state.qiDanLevel>=10?"我们...到头了吗...？":"购买";
+    $("qiDanDesc").textContent=flipped?"凡丹蜕变，凝成仙髓。凝聚仙髓，助你突破地仙之关。":"当前基础点击修为 +"+danBonus()+(state.qiDanLevel<10?"。下一格 +"+(danBonuses[state.qiDanLevel+1]-danBonus())+"。":"。");
+    const locked=!flipped&&state.realm<marketRequirement(state.qiDanLevel);
+    $("qiDanAction").textContent=flipped?"凝聚":state.qiDanLevel>=10?"我们...到头了吗...？":locked?"需"+realms[marketRequirement(state.qiDanLevel)]:"购买";
     $("qiDanCost").textContent=flipped?(state.immortalEssence>=2?"已凝聚圆满":"-"+fmt(ESSENCE_COST)+" 修为"):state.qiDanLevel>=10?"":"-"+fmt(qiCost())+" 修为";
     $("qiDanCard").setAttribute("aria-label",flipped?"仙髓，点击凝聚，本次消耗"+fmt(ESSENCE_COST)+"修为":canFlipQiDan()?"点击聚气丹完成仙髓蜕变":state.qiDanLevel>=10?"聚气丹已达凡阶上限":"购买聚气丹，消耗"+qiCost()+"修为");
   }
@@ -755,6 +773,7 @@ body.ascended .scene{background-image:url("data:image/png;base64,iVBORw0KGgoAAAA
     const level=state.incenseLevel;
     const flipped=state.incenseFlipped;
     const ready=canFlipIncense();
+    const locked=!flipped&&state.realm<marketRequirement(level);
     const card=$("incenseCard");
     card.classList.toggle("immortal",flipped);
     card.classList.toggle("ascend-guide",ready&&!card.classList.contains("flipping"));
@@ -770,8 +789,8 @@ body.ascended .scene{background-image:url("data:image/png;base64,iVBORw0KGgoAAAA
     $("incenseProgress").setAttribute("aria-label",flipped?"凝神仙香材料，共两格，持有 "+state.immortalIncense+" 格":"凝神香进度，已购"+level+"格，共"+INCENSE_SLOTS+"格，最后两格暂未开放");
     $("incenseDesc").textContent=flipped
       ?"地仙突破神仙消耗一格。每购一格使灵气周天积累速度增加 50%。当前累计 +"+incenseBonus()+"%。"
-      :"每格使灵气周天积累速度提高 "+INCENSE_BONUS+"%。当前 +"+incenseBonus()+"%。";
-    $("incenseAction").textContent=flipped?(maxed?"已达圆满":"凝聚"):ready?"蜕变":maxed?"我们...到头了吗...？":"购买";
+      :"灵气周天积累速度 +"+incenseBonus()+"%"+(level<10?"。下一格 +"+(incenseBonuses[level+1]-incenseBonuses[level])+"%。":"。");
+    $("incenseAction").textContent=flipped?(maxed?"已达圆满":"凝聚"):ready?"蜕变":maxed?"我们...到头了吗...？":locked?"需"+realms[marketRequirement(level)]:"购买";
     $("incenseCost").textContent=maxed?"":"-"+fmt(cost)+" 修为";
     $("incenseCard").setAttribute("aria-disabled",String(maxed&&!ready));
     $("incenseCard").setAttribute("aria-label",ready?"点击凝神香完成蜕变":flipped?(maxed?"凝神仙香已达购买上限":"凝聚凝神仙香，消耗"+fmt(cost)+"修为"):maxed?"凝神香已达前期上限，最后两格暂未开放":"购买凝神香，消耗"+cost+"修为");
@@ -795,6 +814,7 @@ body.ascended .scene{background-image:url("data:image/png;base64,iVBORw0KGgoAAAA
     }
     const flipped=state.incenseFlipped;
     if(flipped ? state.immortalIncensePurchased>=IMMORTAL_INCENSE_MAX : state.incenseLevel>=INCENSE_MAX)return;
+    if(!flipped&&state.realm<marketRequirement(state.incenseLevel)){toast("下一格凝神香需达到"+realms[marketRequirement(state.incenseLevel)]);return;}
     animateUI(card);
     const cost=flipped ? IMMORTAL_INCENSE_COST : incenseCost();
     if(state.power<cost){
@@ -984,38 +1004,51 @@ body.ascended .scene{background-image:url("data:image/png;base64,iVBORw0KGgoAAAA
     render();save();
   }
   const qiTrial = $("qiTrial");
-  const qiMotes = [...qiTrial.querySelectorAll(".qi-mote")];
-  const qiRing = qiTrial.querySelector(".qi-ring");
-  const qiPaths = [[-0.44,-55],[0.43,49],[-0.41,52],[0.4,-57]];
-  const qiArrivals = [1400,3000,4600,6400];
-  let qiStarted = 0, qiFrame = 0;
-  const qiCaught = new Set();
+  const qiField=$("qiField");
+  const qiRing=qiField.querySelector(".qi-ring");
+  const QI_TRIAL_DURATION=5000, QI_TRIAL_TARGET=10, QI_TRIAL_REWARD=5000;
+  const qiPaths=[[-.42,-50],[.42,50],[-.42,50],[.42,-50]];
+  const qiTravel=420, qiWindow=145;
+  const qiArrivals=Array.from({length:14},(_,index)=>420+325*index);
+  const qiMotes=qiArrivals.map(()=>{
+    const mote=document.createElement("span");
+    mote.className="qi-mote";
+    mote.hidden=true;
+    qiField.append(mote);
+    return mote;
+  });
+  let qiStarted=0, qiFrame=0;
+  const qiCaught=new Set();
 
   function finishQiTrial(){
     if(!qiTrial.open)return;
     cancelAnimationFrame(qiFrame);
     qiTrial.close();
     if(state.realm!==0||state.power<need())return;
-    const reward=qiCaught.size*5;
-    state.power+=reward;
-    state.total+=reward;
+    if(qiCaught.size>=QI_TRIAL_TARGET){
+      state.power+=QI_TRIAL_REWARD;
+      state.total+=QI_TRIAL_REWARD;
+      breakthrough();
+      toast("突破至筑基 · 引气奖励 "+fmt(QI_TRIAL_REWARD)+" 修为");
+      return;
+    }
     breakthrough();
-    if(reward)toast("突破至 "+realms[state.realm]+" · 引气额外获得 "+reward+" 修为");
   }
 
   function drawQiTrial(now){
     const elapsed=now-qiStarted;
-    if(elapsed>=8000){finishQiTrial();return;}
-    const width=qiRing.parentElement.clientWidth;
+    if(elapsed>=QI_TRIAL_DURATION){finishQiTrial();return;}
+    $("qiTrialTime").textContent="剩余 "+Math.ceil((QI_TRIAL_DURATION-elapsed)/1000)+" 秒";
+    const width=qiField.clientWidth;
     let ready=false;
     qiMotes.forEach((mote,index)=>{
       const time=elapsed-qiArrivals[index];
-      mote.hidden=qiCaught.has(index)||time < -1400||time > 700;
+      mote.hidden=qiCaught.has(index)||time < -qiTravel||time > qiWindow;
       if(mote.hidden)return;
-      const [x,y]=qiPaths[index];
-      const distance=-time/1400;
+      const [x,y]=qiPaths[index%qiPaths.length];
+      const distance=-Math.sign(time)*Math.pow(time/qiTravel,2);
       mote.style.transform=`translate(${x*width*distance}px,${y*distance}px)`;
-      if(Math.abs(time)<=250)ready=true;
+      if(Math.abs(time)<=qiWindow)ready=true;
     });
     qiRing.classList.toggle("ready",ready);
     qiFrame=requestAnimationFrame(drawQiTrial);
@@ -1024,18 +1057,26 @@ body.ascended .scene{background-image:url("data:image/png;base64,iVBORw0KGgoAAAA
   function startQiTrial(){
     if(qiTrial.open)return;
     qiCaught.clear();
-    $("qiTrialStatus").textContent="已引入 0 / 4 道";
+    $("qiTrialStatus").textContent="已引入 0 / "+QI_TRIAL_TARGET+" 道";
     qiTrial.showModal();
     qiStarted=performance.now();
     drawQiTrial(qiStarted);
   }
 
-  $("qiGather").addEventListener("click",()=>{
+  function gatherTrialQi(){
+    if(!qiTrial.open)return;
     const elapsed=performance.now()-qiStarted;
-    const index=qiArrivals.findIndex((arrival,i)=>!qiCaught.has(i)&&Math.abs(elapsed-arrival)<=250);
-    if(index>=0)qiCaught.add(index);
-    $("qiTrialStatus").textContent=(index>=0?"引气成功 · ":"时机未到 · ")+"已引入 "+qiCaught.size+" / 4 道";
-  });
+    if(elapsed>=QI_TRIAL_DURATION){finishQiTrial();return;}
+    const index=qiArrivals.findIndex((arrival,i)=>!qiCaught.has(i)&&Math.abs(elapsed-arrival)<=qiWindow);
+    if(index>=0){
+      qiCaught.add(index);
+      qiMotes[index].hidden=true;
+    }
+    $("qiTrialStatus").textContent=(index>=0?"引气成功 · ":"时机未到 · ")+"已引入 "+qiCaught.size+" / "+QI_TRIAL_TARGET+" 道";
+    if(qiCaught.size>=QI_TRIAL_TARGET)finishQiTrial();
+  }
+  $("qiGather").addEventListener("click",gatherTrialQi);
+  qiField.addEventListener("click",gatherTrialQi);
   $("qiSkip").addEventListener("click",finishQiTrial);
   qiTrial.addEventListener("cancel",event=>{event.preventDefault();finishQiTrial();});
 
@@ -1054,7 +1095,8 @@ body.ascended .scene{background-image:url("data:image/png;base64,iVBORw0KGgoAAAA
     el._clickAnimationTimer=setTimeout(()=>el.classList.remove("is-clicking"),480);
   }
   $("scene").classList.add("scene-cultivate");
-  $("scene").addEventListener("click",event=>{
+  $("scene").addEventListener("pointerdown",event=>{
+    if(event.button!==0)return;
     if(event.target.closest("button")||event.target.closest("#trialOrb")||orbPhase!=="idle")return;
     tap();
     spiritBurst(event.clientX,event.clientY,clickGain());
@@ -1099,6 +1141,7 @@ body.ascended .scene{background-image:url("data:image/png;base64,iVBORw0KGgoAAAA
     animateUI(card);
     if(state.qiDanLevel>=10){toast("聚气丹已达凡阶上限，待化仙后凝聚仙髓");return;}
     if(state.inTrial){toast("渡劫期间无法购买");return;}
+    if(state.realm<marketRequirement(state.qiDanLevel)){toast("下一格聚气丹需达到"+realms[marketRequirement(state.qiDanLevel)]);return;}
     const cost=qiCost();
     if(state.power<cost){toast("修为不足，还差 "+fmt(Math.ceil(cost-state.power))+" 点修为");return;}
     state.power-=cost;
@@ -1109,7 +1152,7 @@ body.ascended .scene{background-image:url("data:image/png;base64,iVBORw0KGgoAAAA
       else promptAscension();
       return;
     }
-    toast(`聚气丹提升：每次点击 +${1+state.qiDanLevel} 修为`);
+    toast("聚气丹提升 · 基础点击修为 +"+danBonus());
   }
   $("incenseCard").addEventListener("click",buyIncense);
   $("incenseCard").addEventListener("keydown",event=>{
@@ -1227,7 +1270,7 @@ body.ascended .scene{background-image:url("data:image/png;base64,iVBORw0KGgoAAAA
     if(spiritPulse){ctx.beginPath();ctx.arc(p.x,p.y,18+spiritPulse*23,0,Math.PI*2);ctx.strokeStyle=`rgba(${color},${Math.min(.5,spiritPulse*.27)})`;ctx.lineWidth=2;ctx.stroke();}
   }
 
-  const releaseKey="fanchen_release_2026_12_05_seen";
+  const releaseKey="fanchen_release_2026_12_05_balance_seen";
   function showReleaseNotice(){
     const notice=$("releaseNotice");
     try{if(localStorage.getItem(releaseKey)==="1")return;}catch(e){}
