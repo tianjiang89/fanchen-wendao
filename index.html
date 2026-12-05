@@ -448,6 +448,22 @@ body.ascended .scene{background-image:url("data:image/png;base64,iVBORw0KGgoAAAA
 }
 </style>
 <style>#scene.scene-cultivate{touch-action:none;user-select:none}</style>
+<style>
+.top-left{display:flex;align-items:center;gap:9px;white-space:nowrap}
+.jianmu-control{position:relative}
+.jianmu-entry{position:relative;color:#f2e7bb;background:#253d32;border:1px solid #6c8a73;border-radius:6px;padding:6px 10px;font:inherit;letter-spacing:1px;cursor:pointer}
+#jianmuToggle{min-height:32px}
+#jianmuMenu{position:absolute;isolation:isolate;z-index:60;top:calc(100% + 6px);left:0;min-width:90px;padding:5px;background:#172a23;border:1px solid #6c8a73;border-radius:8px;box-shadow:0 4px 14px #0007}
+#jianmuMenu:not([hidden]){display:grid;gap:4px}
+#jianmuMenu button{min-height:38px;text-align:left}
+.jianmu-entry[data-unread="true"]::after{content:"";position:absolute;right:4px;top:4px;width:7px;height:7px;background:#ff595d;border-radius:50%;pointer-events:none}
+.jianmu-dialog{box-sizing:border-box;width:min(92vw,440px);max-height:85vh;padding:22px;border:1px solid #87ac92;border-radius:16px;background:#172a23;color:#f4efdc}
+.jianmu-dialog::backdrop{background:#07130dd9}
+.jianmu-dialog h2{margin:0 0 12px;font-size:20px}
+.jianmu-dialog dl div{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid #6c8a7355}
+.jianmu-dialog p{line-height:1.6}
+.jianmu-dialog button{width:100%;min-height:44px;border:0;border-radius:8px;background:#d7c081;color:#172a23;font:inherit}
+</style>
 </head>
 <style>
 #incenseProgress i.sealed{border-color:#b8ea9d;background:transparent;box-shadow:0 0 5px #b8ea9d55}
@@ -459,14 +475,42 @@ body.ascended .scene{background-image:url("data:image/png;base64,iVBORw0KGgoAAAA
     <li><strong>修炼分段与筑基</strong> · 13 个境界都有前、中、后期。首次筑基可参加 5 秒引气挑战，成功 10 次奖励 5,000 修为。</li>
     <li><strong>坊市新道具</strong> · 凝神香加快灵气周天，化仙后可蜕变为凝神仙香。地仙升神仙需消耗一格凝神仙香。仙髓每格 800 万修为。</li>
     <li><strong>角色新外观</strong> · 尸解仙至大罗金仙加入各自的角色与四帧待机。大罗金仙采用奶油黄与牙白。</li>
+    <li><strong>建木</strong> · 主界面标题旁可展开公告、仓库与箴言。正式更新会发布到公告，新内容以红点提示。</li>
     <li><strong>多指与功法</strong> · 多根手指可同时点击修炼。吐纳、聚灵阵上限 120 级，周天运转上限 60 级，功法和坊市按境界解锁升级。</li>
     <li><strong>界面整理</strong> · 大修为数字单独对齐，灵气周天保留进度条和整数计数。</li>
   </ul>
   <p>原有境界、修为与道具进度可继续使用。后续突破按新门槛结算。</p>
-  <form method="dialog"><button type="submit" autofocus>开始修炼</button></form>
+  <form method="dialog"><button id="releaseDismiss" type="submit" autofocus>开始修炼</button></form>
+</dialog>
+<dialog id="jianmuWarehouse" class="jianmu-dialog" aria-labelledby="warehouseHeading">
+  <h2 id="warehouseHeading">仓库</h2>
+  <dl>
+    <div><dt>聚气丹</dt><dd id="warehouseDan"></dd></div>
+    <div><dt>凝神香</dt><dd id="warehouseIncense"></dd></div>
+    <div><dt>仙髓库存</dt><dd id="warehouseEssence"></dd></div>
+    <div><dt>凝神仙香库存</dt><dd id="warehouseImmortalIncense"></dd></div>
+  </dl>
+  <form method="dialog"><button type="submit" autofocus>返回</button></form>
+</dialog>
+<dialog id="jianmuMaxims" class="jianmu-dialog" aria-labelledby="maximsHeading">
+  <h2 id="maximsHeading">箴言</h2>
+  <p>修为可以积攒，境界靠自己渡过。</p>
+  <p>吐纳利于主动修炼，聚灵阵在洞府安坐时仍能积累修为。</p>
+  <p>遇到需要材料的渡劫，可先到坊市备齐，再回洞府突破。</p>
+  <form method="dialog"><button type="submit" autofocus>返回</button></form>
 </dialog>
 <main class="game">
-  <header class="top"><button class="brand dev-trigger" id="devOpen" type="button">◈ 凡尘问道</button><span><button class="header-secret" id="devOffline" type="button">OFFLINE</button> · <button class="header-secret" id="devMvp" type="button">MVP</button> 08</span></header>
+  <header class="top"><div class="top-left">
+    <button class="brand dev-trigger" id="devOpen" type="button">◈ 凡尘问道</button>
+    <div class="jianmu-control">
+      <button type="button" id="jianmuToggle" class="jianmu-entry" aria-expanded="false" aria-controls="jianmuMenu">建木</button>
+      <nav id="jianmuMenu" aria-label="建木" hidden>
+        <button type="button" class="jianmu-entry" data-jianmu="notice">公告</button>
+        <button type="button" class="jianmu-entry" data-jianmu="warehouse">仓库</button>
+        <button type="button" class="jianmu-entry" data-jianmu="maxims">箴言</button>
+      </nav>
+    </div>
+  </div><span><button class="header-secret" id="devOffline" type="button">OFFLINE</button> · <button class="header-secret" id="devMvp" type="button">MVP</button> 08</span></header>
 
   <section class="panel" id="cultivationPanel">
     <div class="realm-row">
@@ -1270,18 +1314,70 @@ body.ascended .scene{background-image:url("data:image/png;base64,iVBORw0KGgoAAAA
     if(spiritPulse){ctx.beginPath();ctx.arc(p.x,p.y,18+spiritPulse*23,0,Math.PI*2);ctx.strokeStyle=`rgba(${color},${Math.min(.5,spiritPulse*.27)})`;ctx.lineWidth=2;ctx.stroke();}
   }
 
-  const releaseKey="fanchen_release_2026_12_05_balance_seen";
+  // 正式版更新时，同步修改公告正文与版本号。仓库和箴言更新时只改各自版本。
+  const jianmuSections={
+    notice:{label:"公告",dialog:"releaseNotice",version:"2026-12-05-jianmu"},
+    warehouse:{label:"仓库",dialog:"jianmuWarehouse",version:"1"},
+    maxims:{label:"箴言",dialog:"jianmuMaxims",version:"1"}
+  };
+  const jianmuRead=new Set();
+  const jianmuButtons=[...document.querySelectorAll("[data-jianmu]")];
+  const jianmuKey=id=>"fanchen_jianmu_read_"+id;
+  function jianmuUnread(id){
+    const version=jianmuSections[id].version;
+    if(jianmuRead.has(id))return false;
+    try{return localStorage.getItem(jianmuKey(id))!==version;}catch(e){return true;}
+  }
+  function renderJianmuDots(){
+    let unread=false;
+    for(const button of jianmuButtons){
+      const id=button.dataset.jianmu;
+      const hasNew=jianmuUnread(id);
+      unread=unread||hasNew;
+      button.dataset.unread=String(hasNew);
+      button.setAttribute("aria-label",jianmuSections[id].label+(hasNew?"，有新增内容":""));
+    }
+    const toggle=$("jianmuToggle");
+    toggle.dataset.unread=String(unread);
+    toggle.setAttribute("aria-label",unread?"建木，有新增内容":"建木");
+  }
+  function setJianmuExpanded(expanded){
+    $("jianmuMenu").hidden=!expanded;
+    $("jianmuToggle").setAttribute("aria-expanded",String(expanded));
+  }
+  $("jianmuToggle").addEventListener("click",()=>setJianmuExpanded($("jianmuMenu").hidden));
+  function renderWarehouse(){
+    $("warehouseDan").textContent=state.qiDanLevel+" / 10 格";
+    $("warehouseIncense").textContent=state.incenseLevel+" / 10 格";
+    $("warehouseEssence").textContent=state.immortalEssence+" 格";
+    $("warehouseImmortalIncense").textContent=state.immortalIncense+" 格";
+  }
+  for(const button of jianmuButtons){
+    button.addEventListener("click",()=>{
+      const id=button.dataset.jianmu;
+      const section=jianmuSections[id];
+      if(id==="warehouse")renderWarehouse();
+      if(id==="notice")$("releaseDismiss").textContent="返回";
+      $(section.dialog).showModal();
+      jianmuRead.add(id);
+      try{localStorage.setItem(jianmuKey(id),section.version);}catch(e){}
+      renderJianmuDots();
+    });
+  }
   function showReleaseNotice(){
-    const notice=$("releaseNotice");
-    try{if(localStorage.getItem(releaseKey)==="1")return;}catch(e){}
-    notice.showModal();
-    try{localStorage.setItem(releaseKey,"1");}catch(e){}
+    const key="fanchen_release_popup_version";
+    const version=jianmuSections.notice.version;
+    try{if(localStorage.getItem(key)===version)return;}catch(e){}
+    $("releaseDismiss").textContent="开始修炼";
+    $("releaseNotice").showModal();
+    try{localStorage.setItem(key,version);}catch(e){}
   }
 
   initSpirit();
   load();
   if(state.inTrial){state.inTrial=false;state.power=Math.max(state.power,need());state.trial=0;save();}
   render();
+  renderJianmuDots();
   showReleaseNotice();
   if(canFlipIncense()||canFlipQiDan()&&!state.immortalFlipped)setTimeout(promptAscension,400);
 })();
