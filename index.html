@@ -468,8 +468,10 @@ body.ascended .scene{background-image:url("data:image/png;base64,iVBORw0KGgoAAAA
 html,body{overscroll-behavior:none}
 .release-version{border:1px solid #6c8a7355;border-radius:7px;margin:8px 0;padding:8px 10px}
 .release-version summary{padding:5px 0;cursor:pointer;color:#ead49a;font-weight:700}
-#warehouseGrid:not([hidden]){display:grid;grid-template-columns:repeat(auto-fill,64px);gap:8px}
-#warehouseGrid button{box-sizing:border-box;width:64px;height:64px;min-height:64px;display:flex;align-items:flex-start;justify-content:flex-start;padding:6px;color:#efd49a;background:#253d32;border:1px solid #6c8a73;font-size:19px}
+#warehouseGrid:not([hidden]){display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px}
+#warehouseGrid>*{box-sizing:border-box;width:100%;aspect-ratio:1;min-height:0;border:1px solid #6c8a73;border-radius:5px;background:#1c3027}
+#warehouseGrid button{display:flex;align-items:flex-start;justify-content:flex-start;padding:4px;color:#efd49a;background:#253d32;font-size:clamp(12px,4vw,19px)}
+#jianmuWarehouse form{margin-top:14px}
 #warehouseDetail h3{margin:0}
 #maximInput{box-sizing:border-box;width:100%;padding:10px;margin:4px 0 14px;border:1px solid #87ac92;border-radius:6px;background:#21372d;color:#f4efdc;font-size:16px}
 #scene.scene-cultivate{-webkit-touch-callout:none;-webkit-user-select:none}
@@ -487,7 +489,7 @@ html,body{overscroll-behavior:none}
     <li><strong>修炼分段与筑基</strong> · 13 个境界都有前、中、后期。首次筑基可参加 5 秒引气挑战，成功 10 次奖励 5,000 修为。</li>
     <li><strong>坊市新道具</strong> · 凝神香加快灵气周天，化仙后可蜕变为凝神仙香。地仙升神仙需消耗一格凝神仙香。仙髓每格 800 万修为。</li>
     <li><strong>角色新外观</strong> · 尸解仙至大罗金仙加入各自的角色与四帧待机。大罗金仙采用奶油黄与牙白。</li>
-    <li><strong>建木</strong> · 主界面标题旁可展开公告、仓库与箴言。公告按版本保留历史更新，仓库用物品格显示坊市已购物品，箴言预留礼包码输入框。新内容以红点提示。</li>
+    <li><strong>建木</strong> · 主界面标题旁可展开公告、仓库与箴言。公告按版本保留历史更新，仓库提供 64 个物品格，箴言预留礼包码输入框。新内容以红点提示。</li>
     <li><strong>多指与功法</strong> · 多根手指可同时点击修炼。吐纳、聚灵阵上限 120 级，周天运转上限 60 级，功法和坊市按境界解锁升级。</li>
     <li><strong>界面整理</strong> · 大修为数字单独对齐，灵气周天保留进度条和整数计数。</li>
   </ul>
@@ -508,7 +510,7 @@ html,body{overscroll-behavior:none}
 </dialog>
 <dialog id="jianmuMaxims" class="jianmu-dialog" aria-labelledby="maximsHeading">
   <h2 id="maximsHeading">箴言</h2>
-  <input id="maximInput" type="text" aria-label="礼包码" placeholder="输入礼包码" autocomplete="off" autocapitalize="off" spellcheck="false">
+  <input id="maximInput" type="text" aria-label="礼包码" placeholder="仙人亦有两般话，道不虚传只在人" autocomplete="off" autocapitalize="off" spellcheck="false">
   <form method="dialog"><button type="submit" autofocus>返回</button></form>
 </dialog>
 <main class="game">
@@ -1367,7 +1369,7 @@ html,body{overscroll-behavior:none}
   function showWarehouseGrid(){
     $("warehouseDetail").hidden=true;
     $("warehouseGrid").hidden=false;
-    $("warehouseEmpty").hidden=$("warehouseGrid").childElementCount>0;
+    $("warehouseEmpty").hidden=!!$("warehouseGrid").querySelector("button");
   }
   $("warehouseBack").addEventListener("click",showWarehouseGrid);
   function renderWarehouse(){
@@ -1393,6 +1395,12 @@ html,body{overscroll-behavior:none}
         $("warehouseBack").focus();
       });
       grid.append(tile);
+    }
+    const capacity=64;
+    for(let index=grid.childElementCount;index<capacity;index++){
+      const slot=document.createElement("span");
+      slot.setAttribute("aria-hidden","true");
+      grid.append(slot);
     }
     showWarehouseGrid();
   }
