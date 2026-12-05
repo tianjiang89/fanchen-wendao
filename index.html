@@ -464,39 +464,51 @@ body.ascended .scene{background-image:url("data:image/png;base64,iVBORw0KGgoAAAA
 .jianmu-dialog p{line-height:1.6}
 .jianmu-dialog button{width:100%;min-height:44px;border:0;border-radius:8px;background:#d7c081;color:#172a23;font:inherit}
 </style>
+<style>
+html,body{overscroll-behavior:none}
+.release-version{border:1px solid #6c8a7355;border-radius:7px;margin:8px 0;padding:8px 10px}
+.release-version summary{padding:5px 0;cursor:pointer;color:#ead49a;font-weight:700}
+#warehouseGrid:not([hidden]){display:grid;grid-template-columns:repeat(auto-fill,64px);gap:8px}
+#warehouseGrid button{box-sizing:border-box;width:64px;height:64px;min-height:64px;display:flex;align-items:flex-start;justify-content:flex-start;padding:6px;color:#efd49a;background:#253d32;border:1px solid #6c8a73;font-size:19px}
+#warehouseDetail h3{margin:0}
+#maximInput{box-sizing:border-box;width:100%;padding:10px;margin:4px 0 14px;border:1px solid #87ac92;border-radius:6px;background:#21372d;color:#f4efdc;font-size:16px}
+#scene.scene-cultivate{-webkit-touch-callout:none;-webkit-user-select:none}
+</style>
 </head>
 <style>
 #incenseProgress i.sealed{border-color:#b8ea9d;background:transparent;box-shadow:0 0 5px #b8ea9d55}
 </style>
 <body>
 <dialog id="releaseNotice" aria-labelledby="releaseHeading">
-  <h2 id="releaseHeading">《凡尘问道》更新了</h2>
-  <ul>
+  <h2 id="releaseHeading">更新公告</h2>
+  <details class="release-version" data-version="v1.1.01">
+    <summary>v1.1.01</summary>
+    <ul>
     <li><strong>修炼分段与筑基</strong> · 13 个境界都有前、中、后期。首次筑基可参加 5 秒引气挑战，成功 10 次奖励 5,000 修为。</li>
     <li><strong>坊市新道具</strong> · 凝神香加快灵气周天，化仙后可蜕变为凝神仙香。地仙升神仙需消耗一格凝神仙香。仙髓每格 800 万修为。</li>
     <li><strong>角色新外观</strong> · 尸解仙至大罗金仙加入各自的角色与四帧待机。大罗金仙采用奶油黄与牙白。</li>
-    <li><strong>建木</strong> · 主界面标题旁可展开公告、仓库与箴言。正式更新会发布到公告，新内容以红点提示。</li>
+    <li><strong>建木</strong> · 主界面标题旁可展开公告、仓库与箴言。公告按版本保留历史更新，仓库用物品格显示坊市已购物品，箴言预留礼包码输入框。新内容以红点提示。</li>
     <li><strong>多指与功法</strong> · 多根手指可同时点击修炼。吐纳、聚灵阵上限 120 级，周天运转上限 60 级，功法和坊市按境界解锁升级。</li>
     <li><strong>界面整理</strong> · 大修为数字单独对齐，灵气周天保留进度条和整数计数。</li>
   </ul>
   <p>原有境界、修为与道具进度可继续使用。后续突破按新门槛结算。</p>
-  <form method="dialog"><button id="releaseDismiss" type="submit" autofocus>开始修炼</button></form>
+  </details>
+  <form method="dialog"><button type="submit">返回</button></form>
 </dialog>
 <dialog id="jianmuWarehouse" class="jianmu-dialog" aria-labelledby="warehouseHeading">
   <h2 id="warehouseHeading">仓库</h2>
-  <dl>
-    <div><dt>聚气丹</dt><dd id="warehouseDan"></dd></div>
-    <div><dt>凝神香</dt><dd id="warehouseIncense"></dd></div>
-    <div><dt>仙髓库存</dt><dd id="warehouseEssence"></dd></div>
-    <div><dt>凝神仙香库存</dt><dd id="warehouseImmortalIncense"></dd></div>
-  </dl>
+  <div id="warehouseGrid" aria-label="坊市物品"></div>
+  <p id="warehouseEmpty">还没有购买坊市物品。</p>
+  <section id="warehouseDetail" aria-labelledby="warehouseItemName" hidden>
+    <h3 id="warehouseItemName"></h3>
+    <p id="warehouseItemEffect"></p>
+    <button type="button" id="warehouseBack">返回仓库</button>
+  </section>
   <form method="dialog"><button type="submit" autofocus>返回</button></form>
 </dialog>
 <dialog id="jianmuMaxims" class="jianmu-dialog" aria-labelledby="maximsHeading">
   <h2 id="maximsHeading">箴言</h2>
-  <p>修为可以积攒，境界靠自己渡过。</p>
-  <p>吐纳利于主动修炼，聚灵阵在洞府安坐时仍能积累修为。</p>
-  <p>遇到需要材料的渡劫，可先到坊市备齐，再回洞府突破。</p>
+  <input id="maximInput" type="text" aria-label="礼包码" placeholder="输入礼包码" autocomplete="off" autocapitalize="off" spellcheck="false">
   <form method="dialog"><button type="submit" autofocus>返回</button></form>
 </dialog>
 <main class="game">
@@ -1139,6 +1151,11 @@ body.ascended .scene{background-image:url("data:image/png;base64,iVBORw0KGgoAAAA
     el._clickAnimationTimer=setTimeout(()=>el.classList.remove("is-clicking"),480);
   }
   $("scene").classList.add("scene-cultivate");
+  const suppressCultivationGesture=event=>{if(event.cancelable)event.preventDefault();};
+  $("scene").addEventListener("touchmove",suppressCultivationGesture,{passive:false});
+  for(const type of ["gesturestart","gesturechange"]){
+    document.addEventListener(type,suppressCultivationGesture,{passive:false});
+  }
   $("scene").addEventListener("pointerdown",event=>{
     if(event.button!==0)return;
     if(event.target.closest("button")||event.target.closest("#trialOrb")||orbPhase!=="idle")return;
@@ -1314,11 +1331,12 @@ body.ascended .scene{background-image:url("data:image/png;base64,iVBORw0KGgoAAAA
     if(spiritPulse){ctx.beginPath();ctx.arc(p.x,p.y,18+spiritPulse*23,0,Math.PI*2);ctx.strokeStyle=`rgba(${color},${Math.min(.5,spiritPulse*.27)})`;ctx.lineWidth=2;ctx.stroke();}
   }
 
-  // 正式版更新时，同步修改公告正文与版本号。仓库和箴言更新时只改各自版本。
+  // 正式版更新时，把新版本的 details 加在公告最上方，旧版本留在下方。
+  const latestRelease=$("releaseNotice").querySelector(".release-version");
   const jianmuSections={
-    notice:{label:"公告",dialog:"releaseNotice",version:"2026-12-05-jianmu"},
-    warehouse:{label:"仓库",dialog:"jianmuWarehouse",version:"1"},
-    maxims:{label:"箴言",dialog:"jianmuMaxims",version:"1"}
+    notice:{label:"公告",dialog:"releaseNotice",version:latestRelease.dataset.version},
+    warehouse:{label:"仓库",dialog:"jianmuWarehouse",version:"2"},
+    maxims:{label:"箴言",dialog:"jianmuMaxims",version:"2"}
   };
   const jianmuRead=new Set();
   const jianmuButtons=[...document.querySelectorAll("[data-jianmu]")];
@@ -1346,39 +1364,54 @@ body.ascended .scene{background-image:url("data:image/png;base64,iVBORw0KGgoAAAA
     $("jianmuToggle").setAttribute("aria-expanded",String(expanded));
   }
   $("jianmuToggle").addEventListener("click",()=>setJianmuExpanded($("jianmuMenu").hidden));
+  function showWarehouseGrid(){
+    $("warehouseDetail").hidden=true;
+    $("warehouseGrid").hidden=false;
+    $("warehouseEmpty").hidden=$("warehouseGrid").childElementCount>0;
+  }
+  $("warehouseBack").addEventListener("click",showWarehouseGrid);
   function renderWarehouse(){
-    $("warehouseDan").textContent=state.qiDanLevel+" / 10 格";
-    $("warehouseIncense").textContent=state.incenseLevel+" / 10 格";
-    $("warehouseEssence").textContent=state.immortalEssence+" 格";
-    $("warehouseImmortalIncense").textContent=state.immortalIncense+" 格";
+    const items=[
+      ["✦","聚气丹",state.qiDanLevel,`已购买 ${state.qiDanLevel} 格，基础点击修为 +${danBonus()}。`],
+      ["☼","凝神香",state.incenseLevel,`已购买 ${state.incenseLevel} 格，灵气周天积累速度 +${incenseBonuses[state.incenseLevel]}%。`],
+      ["✦","仙髓",state.immortalEssencePurchased,`持有 ${state.immortalEssence} 格。人仙突破地仙消耗一格。已购买的仙髓累计增加 ${100*state.immortalEssencePurchased} 点基础点击修为。`],
+      ["❧","凝神仙香",state.immortalIncensePurchased,`持有 ${state.immortalIncense} 格。地仙突破神仙消耗一格。已购买的凝神仙香累计增加 ${50*state.immortalIncensePurchased}% 灵气周天积累速度。`]
+    ];
+    const grid=$("warehouseGrid");
+    grid.replaceChildren();
+    for(const [icon,name,purchased,effect] of items){
+      if(!purchased)continue;
+      const tile=document.createElement("button");
+      tile.type="button";
+      tile.textContent=icon;
+      tile.setAttribute("aria-label",name);
+      tile.addEventListener("click",()=>{
+        grid.hidden=true;
+        $("warehouseItemName").textContent=name;
+        $("warehouseItemEffect").textContent=effect;
+        $("warehouseDetail").hidden=false;
+        $("warehouseBack").focus();
+      });
+      grid.append(tile);
+    }
+    showWarehouseGrid();
   }
   for(const button of jianmuButtons){
     button.addEventListener("click",()=>{
       const id=button.dataset.jianmu;
       const section=jianmuSections[id];
       if(id==="warehouse")renderWarehouse();
-      if(id==="notice")$("releaseDismiss").textContent="返回";
       $(section.dialog).showModal();
       jianmuRead.add(id);
       try{localStorage.setItem(jianmuKey(id),section.version);}catch(e){}
       renderJianmuDots();
     });
   }
-  function showReleaseNotice(){
-    const key="fanchen_release_popup_version";
-    const version=jianmuSections.notice.version;
-    try{if(localStorage.getItem(key)===version)return;}catch(e){}
-    $("releaseDismiss").textContent="开始修炼";
-    $("releaseNotice").showModal();
-    try{localStorage.setItem(key,version);}catch(e){}
-  }
-
   initSpirit();
   load();
   if(state.inTrial){state.inTrial=false;state.power=Math.max(state.power,need());state.trial=0;save();}
   render();
   renderJianmuDots();
-  showReleaseNotice();
   if(canFlipIncense()||canFlipQiDan()&&!state.immortalFlipped)setTimeout(promptAscension,400);
 })();
 </script>
