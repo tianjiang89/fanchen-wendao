@@ -489,6 +489,23 @@ html,body{overscroll-behavior:none}
 #devHotspots[inert]{pointer-events:none}
 </style>
 <style>#maximForm{margin-bottom:8px}#maximInput{margin-bottom:8px}</style>
+<style>
+#shopScreen #techniques{margin:12px 0}
+@media(max-width:600px){
+  main.game{box-sizing:border-box;min-height:100svh;min-height:100dvh;padding:8px 10px max(8px,env(safe-area-inset-bottom));gap:7px}
+  main.game #cultivationPanel{padding:9px 11px}
+  main.game #scene{flex:1 1 0!important;min-height:180px!important;max-height:calc(100vw - 20px)!important;height:auto!important;aspect-ratio:auto!important}
+  main.game .stats{gap:7px}
+  main.game .stat{padding:6px 9px}
+  main.game .stat label{margin-bottom:2px}
+  main.game .stat b{font-size:15px}
+  main.game #log{min-height:0;padding:7px 10px;font-size:11px;line-height:1.4}
+  main.game .footer{gap:8px}
+  main.game #resetButton{padding:5px 8px}
+  main.game #cultivationPanel .bar-meta{grid-template-columns:minmax(0,1fr) auto}
+  main.game #cultivationText{text-align:right}
+}
+</style>
 </head>
 <style>
 #incenseProgress i.sealed{border-color:#b8ea9d;background:transparent;box-shadow:0 0 5px #b8ea9d55}
@@ -496,6 +513,14 @@ html,body{overscroll-behavior:none}
 <body>
 <dialog id="releaseNotice" aria-labelledby="releaseHeading">
   <h2 id="releaseHeading">更新公告</h2>
+  <details class="release-version" data-version="v1.1.04">
+    <summary>v1.1.04</summary>
+    <ul>
+      <li>修炼法门移至坊市，优化手机主界面首屏布局。</li>
+      <li>聚气丹、凝神香按修为费用购买，取消购买的境界限制。</li>
+      <li>箴言确认后回到主界面。</li>
+    </ul>
+  </details>
   <details class="release-version" data-version="v1.1.03">
     <summary>v1.1.03</summary>
     <p>优化部分显示bug和交互体验</p>
@@ -581,13 +606,6 @@ html,body{overscroll-behavior:none}
 
 
 
-  <section class="panel techniques" id="techniques" aria-label="修炼法门">
-    <h2>修炼法门</h2>
-    <div class="tech-stats"><div><b id="clickRate">1</b><small>修为 / 点击</small></div><div><b id="autoRate">0</b><small>修为 / 秒</small></div></div>
-    <article class="technique" id="tech-breath"><button class="tech-head" type="button" data-tech="breath" aria-expanded="false"><span><b>吐纳功法</b><small id="breathBrief">Lv.0 · 主动修炼</small></span><span class="tech-arrow">⌄</span></button><div class="tech-detail"><div>吐纳提高基础点击修为，后期每级提升更多。</div><div id="breathInfo"></div><button class="tech-upgrade" type="button" data-buy-tech="breath">参悟功法</button></div></article>
-    <article class="technique" id="tech-array" hidden><button class="tech-head" type="button" data-tech="array" aria-expanded="false"><span><b>聚灵阵</b><small id="arrayBrief">Lv.0 · 自动修炼</small></span><span class="tech-arrow">⌄</span></button><div class="tech-detail"><div>聚灵阵提高自动修炼产出，后期每级提升更多。</div><div id="arrayInfo"></div><button class="tech-upgrade" type="button" data-buy-tech="array">布设阵法</button></div></article>
-    <article class="technique" id="tech-cycle" hidden><button class="tech-head" type="button" data-tech="cycle" aria-expanded="false"><span><b>周天运转</b><small id="cycleBrief">Lv.0 · 双重倍率</small></span><span class="tech-arrow">⌄</span></button><div class="tech-detail"><div>周天提高主动修炼和聚灵阵的收益，前 6 级每级 ×1.5，之后每级 ×1.045。</div><div id="cycleInfo"></div><button class="tech-upgrade" type="button" data-buy-tech="cycle">运转周天</button></div></article>
-  </section>
   <section class="stats">
     <div class="stat"><label>累计修为</label><b id="totalPower">0</b></div>
     <div class="stat"><label>已突破境界</label><b id="breakthroughs">0 次</b></div>
@@ -607,9 +625,16 @@ html,body{overscroll-behavior:none}
       <div class="shop-title">山间坊市</div>
       <div class="shop-subtitle">机缘流转 · 仙缘自取</div>
       <div class="market-balance"><div class="market-balance-head"><span id="marketRealm">筑基 · 当前修为</span><b id="marketPower">0 / 200</b></div><div class="market-bar"><div id="marketFill"></div></div><small>修为超过突破需求后仍可用于交易</small></div>
-      <p class="shop-intro">你突破筑基，已能感应山间灵市的气息。坊市中似有灵物流转，更多交易内容将在后续版本开放。</p>
+      
     </section>
-    <div class="eyebrow">坊市传闻 / MARKET RUMORS</div>
+  <section class="panel techniques" id="techniques" aria-label="修炼法门">
+    <h2>修炼法门</h2>
+    <div class="tech-stats"><div><b id="clickRate">1</b><small>修为 / 点击</small></div><div><b id="autoRate">0</b><small>修为 / 秒</small></div></div>
+    <article class="technique" id="tech-breath"><button class="tech-head" type="button" data-tech="breath" aria-expanded="false"><span><b>吐纳功法</b><small id="breathBrief">Lv.0 · 主动修炼</small></span><span class="tech-arrow">⌄</span></button><div class="tech-detail"><div>吐纳提高基础点击修为，后期每级提升更多。</div><div id="breathInfo"></div><button class="tech-upgrade" type="button" data-buy-tech="breath">参悟功法</button></div></article>
+    <article class="technique" id="tech-array" hidden><button class="tech-head" type="button" data-tech="array" aria-expanded="false"><span><b>聚灵阵</b><small id="arrayBrief">Lv.0 · 自动修炼</small></span><span class="tech-arrow">⌄</span></button><div class="tech-detail"><div>聚灵阵提高自动修炼产出，后期每级提升更多。</div><div id="arrayInfo"></div><button class="tech-upgrade" type="button" data-buy-tech="array">布设阵法</button></div></article>
+    <article class="technique" id="tech-cycle" hidden><button class="tech-head" type="button" data-tech="cycle" aria-expanded="false"><span><b>周天运转</b><small id="cycleBrief">Lv.0 · 双重倍率</small></span><span class="tech-arrow">⌄</span></button><div class="tech-detail"><div>周天提高主动修炼和聚灵阵的收益，前 6 级每级 ×1.5，之后每级 ×1.045。</div><div id="cycleInfo"></div><button class="tech-upgrade" type="button" data-buy-tech="cycle">运转周天</button></div></article>
+  </section>
+    <div class="eyebrow">坊市物品</div>
     <section class="shop-grid">
       <article class="shop-item purchasable" id="qiDanCard" role="button" tabindex="0" aria-label="购买聚气丹，每次消耗10修为">
         <div class="item-top"><div class="item-icon">✦</div><div class="item-progress" id="qiDanProgress" aria-label="聚气丹升级进度，共十二格">
@@ -698,10 +723,8 @@ html,body{overscroll-behavior:none}
   function canFlipIncense(){return state.realm>=6&&state.incenseLevel>=INCENSE_MAX&&!state.incenseFlipped;}
   function canFlipQiDan(){return state.realm>=6 && state.qiDanLevel>=10;}
   const marketCosts=[40,120,400,1200,4000,12000,40000,120000,400000,1000000];
-  const marketUnlocks=[1,1,1,2,2,3,3,4,5,6];
   const danBonuses=[0,1,3,6,10,16,24,36,52,72,100];
   const incenseBonuses=[0,2,4,6,9,12,16,21,27,33,40];
-  function marketRequirement(level){return marketUnlocks[level] ?? 0;}
   function qiCost(){return marketCosts[state.qiDanLevel] ?? 0;}
   function danBonus(){return danBonuses[Math.min(state.qiDanLevel,10)];}
   function save(){ try{localStorage.setItem(SAVE_KEY, JSON.stringify(state));}catch(e){} }
@@ -788,8 +811,8 @@ html,body{overscroll-behavior:none}
     const sun=$("sunButton");
     const unlocked=state.realm>=1;
     sun.classList.toggle("market-unlocked",unlocked);
-    sun.setAttribute("aria-label",unlocked?"进入山间坊市":"尚未解锁坊市");
-    sun.title=unlocked?"进入山间坊市":"突破筑基后开放坊市";
+    sun.setAttribute("aria-label",unlocked?"进入山间坊市":"进入坊市查看修炼法门");
+    sun.title=unlocked?"进入山间坊市":"进入坊市查看修炼法门";
   }
   function promptMarket(){
     updateMarketAccess();
@@ -799,10 +822,9 @@ html,body{overscroll-behavior:none}
     sun.classList.add("market-prompt");
     clearTimeout(sun._promptTimer);
     sun._promptTimer=setTimeout(()=>sun.classList.remove("market-prompt"),3050);
-    toast("发现机缘：点击太阳进入坊市");
+    toast("发现机缘：点击坊市入口进入交易");
   }
   function openMarket(){
-    if(state.realm<1){toast("突破筑基后，坊市方可开启");return;}
     $("sunButton").classList.remove("ascend-guide");
     $("shopScreen").style.display="block";
     $("qiDanCard").classList.remove("ascend-guide");
@@ -840,8 +862,7 @@ html,body{overscroll-behavior:none}
     $("qiDanCard").classList.toggle("immortal",flipped);
     $("qiDanName").textContent=flipped?"仙髓":"聚气丹";
     $("qiDanDesc").textContent=flipped?"凡丹蜕变，凝成仙髓。凝聚仙髓，助你突破地仙之关。":"当前基础点击修为 +"+danBonus()+(state.qiDanLevel<10?"。下一格 +"+(danBonuses[state.qiDanLevel+1]-danBonus())+"。":"。");
-    const locked=!flipped&&state.realm<marketRequirement(state.qiDanLevel);
-    $("qiDanAction").textContent=flipped?"凝聚":state.qiDanLevel>=10?"我们...到头了吗...？":locked?"需"+realms[marketRequirement(state.qiDanLevel)]:"购买";
+    $("qiDanAction").textContent=flipped?"凝聚":state.qiDanLevel>=10?"我们...到头了吗...？":"购买";
     $("qiDanCost").textContent=flipped?(state.immortalEssence>=2?"已凝聚圆满":"-"+fmt(ESSENCE_COST)+" 修为"):state.qiDanLevel>=10?"":"-"+fmt(qiCost())+" 修为";
     $("qiDanCard").setAttribute("aria-label",flipped?"仙髓，点击凝聚，本次消耗"+fmt(ESSENCE_COST)+"修为":canFlipQiDan()?"点击聚气丹完成仙髓蜕变":state.qiDanLevel>=10?"聚气丹已达凡阶上限":"购买聚气丹，消耗"+qiCost()+"修为");
   }
@@ -860,7 +881,6 @@ html,body{overscroll-behavior:none}
     const level=state.incenseLevel;
     const flipped=state.incenseFlipped;
     const ready=canFlipIncense();
-    const locked=!flipped&&state.realm<marketRequirement(level);
     const card=$("incenseCard");
     card.classList.toggle("immortal",flipped);
     card.classList.toggle("ascend-guide",ready&&!card.classList.contains("flipping"));
@@ -877,14 +897,14 @@ html,body{overscroll-behavior:none}
     $("incenseDesc").textContent=flipped
       ?"地仙突破神仙消耗一格。每购一格使灵气周天积累速度增加 50%。当前累计 +"+incenseBonus()+"%。"
       :"灵气周天积累速度 +"+incenseBonus()+"%"+(level<10?"。下一格 +"+(incenseBonuses[level+1]-incenseBonuses[level])+"%。":"。");
-    $("incenseAction").textContent=flipped?(maxed?"已达圆满":"凝聚"):ready?"蜕变":maxed?"我们...到头了吗...？":locked?"需"+realms[marketRequirement(level)]:"购买";
+    $("incenseAction").textContent=flipped?(maxed?"已达圆满":"凝聚"):ready?"蜕变":maxed?"我们...到头了吗...？":"购买";
     $("incenseCost").textContent=maxed?"":"-"+fmt(cost)+" 修为";
     $("incenseCard").setAttribute("aria-disabled",String(maxed&&!ready));
     $("incenseCard").setAttribute("aria-label",ready?"点击凝神香完成蜕变":flipped?(maxed?"凝神仙香已达购买上限":"凝聚凝神仙香，消耗"+fmt(cost)+"修为"):maxed?"凝神香已达前期上限，最后两格暂未开放":"购买凝神香，消耗"+cost+"修为");
   }
 
   function buyIncense(){
-    if(state.realm<1||orbPhase!=="idle")return;
+    if(orbPhase!=="idle")return;
     const card=$("incenseCard");
     if(canFlipIncense()){
       if(card.classList.contains("flipping"))return;
@@ -901,7 +921,6 @@ html,body{overscroll-behavior:none}
     }
     const flipped=state.incenseFlipped;
     if(flipped ? state.immortalIncensePurchased>=IMMORTAL_INCENSE_MAX : state.incenseLevel>=INCENSE_MAX)return;
-    if(!flipped&&state.realm<marketRequirement(state.incenseLevel)){toast("下一格凝神香需达到"+realms[marketRequirement(state.incenseLevel)]);return;}
     animateUI(card);
     const cost=flipped ? IMMORTAL_INCENSE_COST : incenseCost();
     if(state.power<cost){
@@ -924,7 +943,7 @@ html,body{overscroll-behavior:none}
         const missing=Math.ceil(techCost("breath")-state.power);
         return missing>0
           ? "点击场景修炼 · 再得 "+missing+" 点修为可参悟吐纳"
-          : "修为已足 · 展开下方「吐纳功法」并参悟";
+          : "修为已足 · 在坊市展开「吐纳功法」并参悟";
       }
       return "继续点击修炼 · 灵气满 20 额外获得 10 修为";
     }
@@ -932,7 +951,7 @@ html,body{overscroll-behavior:none}
       const missing=Math.ceil(techCost("array")-state.power);
       return missing>0
         ? "已开始自动修炼 · 再得 "+missing+" 点修为可布置聚灵阵"
-        : "修为已足 · 展开下方「聚灵阵」并布阵";
+        : "修为已足 · 在坊市展开「聚灵阵」并布阵";
     }
     return "";
   }
@@ -1233,7 +1252,6 @@ html,body{overscroll-behavior:none}
     animateUI(card);
     if(state.qiDanLevel>=10){toast("聚气丹已达凡阶上限，待化仙后凝聚仙髓");return;}
     if(state.inTrial){toast("渡劫期间无法购买");return;}
-    if(state.realm<marketRequirement(state.qiDanLevel)){toast("下一格聚气丹需达到"+realms[marketRequirement(state.qiDanLevel)]);return;}
     const cost=qiCost();
     if(state.power<cost){toast("修为不足，还差 "+fmt(Math.ceil(cost-state.power))+" 点修为");return;}
     state.power-=cost;
@@ -1271,6 +1289,9 @@ html,body{overscroll-behavior:none}
   let devUnlocked=false;
   $("maximForm").addEventListener("submit",event=>{
     event.preventDefault();
+    $("jianmuMaxims").close();
+    setJianmuExpanded(false);
+    $("jianmuToggle").focus();
     if($("maximInput").value.trim()!=="至心皈命礼")return;
     devUnlocked=true;
     $("devHotspots").inert=false;
