@@ -488,6 +488,7 @@ html,body{overscroll-behavior:none}
 #devHotspots{opacity:0;white-space:nowrap}
 #devHotspots[inert]{pointer-events:none}
 </style>
+<style>#maximForm{margin-bottom:8px}#maximInput{margin-bottom:8px}</style>
 </head>
 <style>
 #incenseProgress i.sealed{border-color:#b8ea9d;background:transparent;box-shadow:0 0 5px #b8ea9d55}
@@ -535,7 +536,10 @@ html,body{overscroll-behavior:none}
 </dialog>
 <dialog id="jianmuMaxims" class="jianmu-dialog" aria-labelledby="maximsHeading">
   <h2 id="maximsHeading">箴言</h2>
-  <input id="maximInput" type="text" aria-label="礼包码" placeholder="仙人亦有两般话，道不虚传只在人" autocomplete="off" autocapitalize="off" spellcheck="false">
+  <form id="maximForm">
+    <input id="maximInput" type="text" aria-label="礼包码" placeholder="仙人亦有两般话，道不虚传只在人" autocomplete="off" autocapitalize="off" spellcheck="false">
+    <button type="submit">确认</button>
+  </form>
   <form method="dialog"><button type="submit" autofocus>返回</button></form>
 </dialog>
 <main class="game">
@@ -553,7 +557,7 @@ html,body{overscroll-behavior:none}
 
   <section class="panel" id="cultivationPanel">
     <div class="realm-row">
-      <div><div class="eyebrow">当前境界 / REALM</div><div class="realm" id="realmName">练气前期</div></div>
+      <div><div class="eyebrow">当前境界</div><div class="realm" id="realmName">练气前期</div></div>
       <div class="level"><div>修仙之路</div><b id="realmCount">第 1 / 13 境</b></div>
     </div>
     <div class="bar-wrap">
@@ -1265,8 +1269,9 @@ html,body{overscroll-behavior:none}
   // 依次点击标题、OFFLINE、MVP 才能进入修改器；误触或超时则重新开始。
   let devSequence=0,devSequenceAt=0;
   let devUnlocked=false;
-  $("maximInput").addEventListener("input",event=>{
-    if(event.target.value.trim()!=="至心皈命理")return;
+  $("maximForm").addEventListener("submit",event=>{
+    event.preventDefault();
+    if($("maximInput").value.trim()!=="至心皈命礼")return;
     devUnlocked=true;
     $("devHotspots").inert=false;
   });
