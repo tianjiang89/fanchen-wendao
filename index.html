@@ -470,11 +470,19 @@ html,body{overscroll-behavior:none}
 .release-version summary{padding:5px 0;cursor:pointer;color:#ead49a;font-weight:700}
 #warehouseGrid:not([hidden]){display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px}
 #warehouseGrid>*{box-sizing:border-box;width:100%;aspect-ratio:1;min-height:0;border:1px solid #6c8a73;border-radius:5px;background:#1c3027}
-#warehouseGrid button{display:flex;align-items:flex-start;justify-content:flex-start;padding:4px;color:#efd49a;background:#253d32;font-size:clamp(12px,4vw,19px)}
+#warehouseGrid button{display:flex;align-items:center;justify-content:center;padding:4px;color:#efd49a;background:#253d32;font-size:clamp(12px,4vw,19px)}
 #jianmuWarehouse form{margin-top:14px}
 #warehouseDetail h3{margin:0}
 #maximInput{box-sizing:border-box;width:100%;padding:10px;margin:4px 0 14px;border:1px solid #87ac92;border-radius:6px;background:#21372d;color:#f4efdc;font-size:16px}
 #scene.scene-cultivate{-webkit-touch-callout:none;-webkit-user-select:none}
+</style>
+<style>
+#jianmuWarehouse{position:fixed}
+#warehouseDetail{padding-top:12px}
+#warehouseDetail #warehouseClose{position:absolute;right:12px;top:10px;width:36px;min-height:36px;background:#253d32;color:#f4efdc;font-size:24px}
+#warehouseItemName{padding-right:38px}
+.release-version summary{position:relative;padding-right:16px}
+.release-version[data-unread="true"] summary::after{content:"";position:absolute;right:0;top:7px;width:7px;height:7px;border-radius:50%;background:#ff595d}
 </style>
 </head>
 <style>
@@ -483,6 +491,14 @@ html,body{overscroll-behavior:none}
 <body>
 <dialog id="releaseNotice" aria-labelledby="releaseHeading">
   <h2 id="releaseHeading">更新公告</h2>
+  <details class="release-version" data-version="v1.1.02">
+    <summary>v1.1.02</summary>
+    <ul>
+      <li>仓库改为 8 行 × 8 列，共 64 格，物品图标居中。查看详情时可返回仓库，或点右上角关闭并回到主界面。</li>
+      <li>箴言输入框显示「仙人亦有两般话，道不虚传只在人」。</li>
+      <li>新版本会在建木、公告和对应版本上显示红点，展开新版说明后消失。</li>
+    </ul>
+  </details>
   <details class="release-version" data-version="v1.1.01">
     <summary>v1.1.01</summary>
     <ul>
@@ -502,11 +518,12 @@ html,body{overscroll-behavior:none}
   <div id="warehouseGrid" aria-label="坊市物品"></div>
   <p id="warehouseEmpty">还没有购买坊市物品。</p>
   <section id="warehouseDetail" aria-labelledby="warehouseItemName" hidden>
+    <button type="button" id="warehouseClose" aria-label="关闭详情并返回主界面">×</button>
     <h3 id="warehouseItemName"></h3>
     <p id="warehouseItemEffect"></p>
     <button type="button" id="warehouseBack">返回仓库</button>
   </section>
-  <form method="dialog"><button type="submit" autofocus>返回</button></form>
+  <form method="dialog" id="warehouseFooter"><button type="submit" autofocus>返回</button></form>
 </dialog>
 <dialog id="jianmuMaxims" class="jianmu-dialog" aria-labelledby="maximsHeading">
   <h2 id="maximsHeading">箴言</h2>
@@ -1357,6 +1374,7 @@ html,body{overscroll-behavior:none}
       button.dataset.unread=String(hasNew);
       button.setAttribute("aria-label",jianmuSections[id].label+(hasNew?"，有新增内容":""));
     }
+    latestRelease.dataset.unread=String(jianmuUnread("notice"));
     const toggle=$("jianmuToggle");
     toggle.dataset.unread=String(unread);
     toggle.setAttribute("aria-label",unread?"建木，有新增内容":"建木");
@@ -1368,10 +1386,21 @@ html,body{overscroll-behavior:none}
   $("jianmuToggle").addEventListener("click",()=>setJianmuExpanded($("jianmuMenu").hidden));
   function showWarehouseGrid(){
     $("warehouseDetail").hidden=true;
+    $("warehouseHeading").hidden=false;
+    $("warehouseFooter").hidden=false;
+    $("jianmuWarehouse").setAttribute("aria-labelledby","warehouseHeading");
     $("warehouseGrid").hidden=false;
     $("warehouseEmpty").hidden=!!$("warehouseGrid").querySelector("button");
   }
-  $("warehouseBack").addEventListener("click",showWarehouseGrid);
+  $("warehouseBack").addEventListener("click",()=>{
+    showWarehouseGrid();
+    $("warehouseGrid").querySelector("button")?.focus();
+  });
+  $("warehouseClose").addEventListener("click",()=>{
+    $("jianmuWarehouse").close();
+    setJianmuExpanded(false);
+    $("jianmuToggle").focus();
+  });
   function renderWarehouse(){
     const items=[
       ["✦","聚气丹",state.qiDanLevel,`已购买 ${state.qiDanLevel} 格，基础点击修为 +${danBonus()}。`],
@@ -1389,6 +1418,10 @@ html,body{overscroll-behavior:none}
       tile.setAttribute("aria-label",name);
       tile.addEventListener("click",()=>{
         grid.hidden=true;
+        $("warehouseEmpty").hidden=true;
+        $("warehouseHeading").hidden=true;
+        $("warehouseFooter").hidden=true;
+        $("jianmuWarehouse").setAttribute("aria-labelledby","warehouseItemName");
         $("warehouseItemName").textContent=name;
         $("warehouseItemEffect").textContent=effect;
         $("warehouseDetail").hidden=false;
@@ -1410,11 +1443,17 @@ html,body{overscroll-behavior:none}
       const section=jianmuSections[id];
       if(id==="warehouse")renderWarehouse();
       $(section.dialog).showModal();
-      jianmuRead.add(id);
-      try{localStorage.setItem(jianmuKey(id),section.version);}catch(e){}
-      renderJianmuDots();
+      if(id!=="notice")markJianmuRead(id);
     });
   }
+  function markJianmuRead(id){
+    jianmuRead.add(id);
+    try{localStorage.setItem(jianmuKey(id),jianmuSections[id].version);}catch(e){}
+    renderJianmuDots();
+  }
+  latestRelease.addEventListener("toggle",()=>{
+    if(latestRelease.open)markJianmuRead("notice");
+  });
   initSpirit();
   load();
   if(state.inTrial){state.inTrial=false;state.power=Math.max(state.power,need());state.trial=0;save();}
